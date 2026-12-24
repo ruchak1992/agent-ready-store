@@ -1,0 +1,532 @@
+{
+ "report": {
+  "rules_version": "2026.12.1",
+  "domain": "allbirds.com",
+  "display_name": "Allbirds",
+  "base_url": "https://www.allbirds.com",
+  "created_at": "2026-12-07T15:47:00+00:00",
+  "duration_ms": 3818,
+  "status": "complete",
+  "partial_reason": null,
+  "notes": [],
+  "overall_score": 90,
+  "band": "Agent-ready",
+  "dimensions": [
+   {
+    "id": "crawler_access",
+    "label": "AI crawler access",
+    "weight": 15,
+    "score": 100,
+    "why": "If robots.txt blocks AI search and shopping bots, assistants can't read your pages at all, so nothing else matters.",
+    "issue_count": 0,
+    "checked": "robots.txt and sitemap"
+   },
+   {
+    "id": "structured_data",
+    "label": "Structured data",
+    "weight": 20,
+    "score": 100,
+    "why": "Agents trust machine-readable Product data (price, availability, brand, GTIN) far more than scraped page text.",
+    "issue_count": 0,
+    "checked": "10 product pages"
+   },
+   {
+    "id": "titles",
+    "label": "Titles",
+    "weight": 15,
+    "score": 82,
+    "why": "The title is the first thing an agent reads. If it doesn't say what the item is, the agent can't match it to a shopper's request.",
+    "issue_count": 1,
+    "checked": "322 products"
+   },
+   {
+    "id": "attributes",
+    "label": "Attributes & options",
+    "weight": 20,
+    "score": 100,
+    "why": "Product type, vendor, tags and named options are how an agent filters (\"women's linen shirt, size M\").",
+    "issue_count": 0,
+    "checked": "322 products"
+   },
+   {
+    "id": "descriptions",
+    "label": "Descriptions",
+    "weight": 15,
+    "score": 71,
+    "why": "Agents answer shopper questions (material, fit, care, use) from your description. Empty or copy-pasted text means no answer.",
+    "issue_count": 4,
+    "checked": "322 products"
+   },
+   {
+    "id": "images_variants",
+    "label": "Images & variant hygiene",
+    "weight": 15,
+    "score": 80,
+    "why": "Alt text, SKUs and clean prices let agents describe, identify and compare your variants correctly.",
+    "issue_count": 3,
+    "checked": "322 products"
+   }
+  ],
+  "issues": [
+   {
+    "check_id": "img.no_alt",
+    "dimension": "images_variants",
+    "label": "Images have no alt text of their own",
+    "fix": "Add alt text that describes each image (\"Navy linen midi dress, back view\"). Without it, themes fall back to the product title, which tells an agent nothing about the image.",
+    "effort": 2,
+    "severity": "high",
+    "affected_count": 10,
+    "checked_count": 10,
+    "affected_share": 1.0,
+    "points_available": 3.0,
+    "examples": [
+     {
+      "id": 7248903897168,
+      "title": "Men's Varsity Jersey - Light Grey/Verdant Green (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/mens-varsity-jersey-light-grey-verdant-green"
+     },
+     {
+      "id": 6793657024592,
+      "title": "Anytime Crew Sock - Natural Black",
+      "url": "https://www.allbirds.com/products/anytime-crew-sock-natural-black"
+     },
+     {
+      "id": 7284996046928,
+      "title": "Men's Cruiser Jersey - True Navy (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/mens-cruiser-jersey-true-navy-blizzard-sole"
+     },
+     {
+      "id": 7235756425296,
+      "title": "Women's Cruiser Terry - Warm White (Warm White Sole)",
+      "url": "https://www.allbirds.com/products/womens-cruiser-terry"
+     },
+     {
+      "id": 7205196988496,
+      "title": "Men's Cruiser Canvas - Blizzard (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/mens-cruiser-canvas-blizzard"
+     }
+    ],
+    "details": null,
+    "summary": "100% of products checked (10 of 10): images have no alt text of their own.",
+    "priority_rank": 1
+   },
+   {
+    "check_id": "title.no_type_word",
+    "dimension": "titles",
+    "label": "Title doesn't say what the product is",
+    "fix": "Put the product type in the title: \"The Luna\" \u2192 \"The Luna Linen Midi Dress\". Keep the brand-y name, add the plain noun.",
+    "effort": 2,
+    "severity": "medium",
+    "affected_count": 114,
+    "checked_count": 322,
+    "affected_share": 0.354,
+    "points_available": 2.7,
+    "examples": [
+     {
+      "id": 7215630843984,
+      "title": "Men's Wool Cruiser Waterproof - Natural Black (Natural White Sole)",
+      "url": "https://www.allbirds.com/products/mens-wool-cruiser-waterproof-natural-black-natural-white"
+     },
+     {
+      "id": 7205161173072,
+      "title": "Women's Tree Breezer - Warm Camel (Dark Anthracite Sole)",
+      "url": "https://www.allbirds.com/products/womens-tree-breezer-warm-camel-dark"
+     },
+     {
+      "id": 7205190795344,
+      "title": "Women's Tree Glider - Warm White/Multi (Natural White Sole)",
+      "url": "https://www.allbirds.com/products/womens-tree-glider-warm-white-burnt-olive"
+     },
+     {
+      "id": 6622705025104,
+      "title": "Trino\u00ae Sprinters - No Show - Summertime White",
+      "url": "https://www.allbirds.com/products/trino-sprinters-no-show-summertime-white"
+     },
+     {
+      "id": 6620820537424,
+      "title": "Trino\u00ae Sprinters - Low - Navy Night",
+      "url": "https://www.allbirds.com/products/trino-sprinters-low-navy-night"
+     }
+    ],
+    "details": null,
+    "summary": "35% of products checked (114 of 322): title doesn't say what the product is.",
+    "priority_rank": 2
+   },
+   {
+    "check_id": "desc.duplicated",
+    "dimension": "descriptions",
+    "label": "Descriptions copy-pasted across products",
+    "fix": "Give each product its own description. Identical text makes products indistinguishable to an agent.",
+    "effort": 3,
+    "severity": "high",
+    "affected_count": 204,
+    "checked_count": 322,
+    "affected_share": 0.7108,
+    "points_available": 2.1,
+    "examples": [],
+    "details": {
+     "examples": [
+      {
+       "products": [
+        "Women's Tree Runner NZ - Blizzard, Soft Eucalyptus (Blizzard Sole)",
+        "Men's Tree Runner NZ - Blizzard, Soft Eucalyptus (Blizzard Sole)",
+        "Men's Tree Runner NZ - Natural White, Washed Camel (Natural White Sole)"
+       ],
+       "count": 31
+      },
+      {
+       "products": [
+        "Women's Cruiser - Washed Camel (Washed Camel Sole)",
+        "Men's Cruiser - Buoy Yellow (Natural White Sole)",
+        "Women's Cruiser Coastal - True Navy (Blizzard Sole)"
+       ],
+       "count": 27
+      },
+      {
+       "products": [
+        "Women's Cruiser Canvas - Natural White, Washed Camel (Natural White Sole)",
+        "Men's Cruiser Canvas - Natural White, Washed Camel (Natural White Sole)",
+        "Men's Canvas Cruiser - Burnt Olive (Natural White Sole)"
+       ],
+       "count": 17
+      }
+     ]
+    },
+    "summary": "204 products share copy-pasted descriptions with a different product.",
+    "priority_rank": 3
+   },
+   {
+    "check_id": "desc.short",
+    "dimension": "descriptions",
+    "label": "Description is under 200 characters",
+    "fix": "Expand descriptions to at least 200 characters of real text, covering material, fit or dimensions, care and use.",
+    "effort": 3,
+    "severity": "medium",
+    "affected_count": 93,
+    "checked_count": 287,
+    "affected_share": 0.324,
+    "points_available": 1.2,
+    "examples": [
+     {
+      "id": 7205161173072,
+      "title": "Women's Tree Breezer - Warm Camel (Dark Anthracite Sole)",
+      "url": "https://www.allbirds.com/products/womens-tree-breezer-warm-camel-dark"
+     },
+     {
+      "id": 7205190795344,
+      "title": "Women's Tree Glider - Warm White/Multi (Natural White Sole)",
+      "url": "https://www.allbirds.com/products/womens-tree-glider-warm-white-burnt-olive"
+     },
+     {
+      "id": 7223900471376,
+      "title": "Anytime Ankle Sock - Natural Grey Heather",
+      "url": "https://www.allbirds.com/products/anytime-ankle-sock-natural-grey-heather"
+     },
+     {
+      "id": 7205177491536,
+      "title": "Anytime Crew Sock - Ochre (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/anytime-crew-sock-heathered-ochre"
+     },
+     {
+      "id": 7194715455568,
+      "title": "Anytime No Show Sock - Blizzard/Thunder Green",
+      "url": "https://www.allbirds.com/products/anytime-no-show-sock-blizzard-thunder-green"
+     }
+    ],
+    "details": null,
+    "summary": "32% of products checked (93 of 287): description is under 200 characters.",
+    "priority_rank": 4
+   },
+   {
+    "check_id": "desc.empty",
+    "dimension": "descriptions",
+    "label": "Description is empty",
+    "fix": "Write a description for every product. Even 2\u20133 sentences on what it is, what it's made of and who it's for beats nothing.",
+    "effort": 3,
+    "severity": "low",
+    "affected_count": 35,
+    "checked_count": 322,
+    "affected_share": 0.1087,
+    "points_available": 0.6,
+    "examples": [
+     {
+      "id": 7248903897168,
+      "title": "Men's Varsity Jersey - Light Grey/Verdant Green (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/mens-varsity-jersey-light-grey-verdant-green"
+     },
+     {
+      "id": 7264216842320,
+      "title": "Women's Cruiser Coastal - Light Anthracite (Medium Gum Sole)",
+      "url": "https://www.allbirds.com/products/womens-cruiser-coastal-light-anthracite-medium-gum-sole"
+     },
+     {
+      "id": 7285297315920,
+      "title": "Women's Cruiser Jersey - True Navy (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/womens-cruiser-jersey-true-navy-blizzard-sole"
+     },
+     {
+      "id": 7284991230032,
+      "title": "Men's Cruiser Jersey - Weathered White (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/mens-cruiser-jersey-weathered-white-blizzard-sole"
+     },
+     {
+      "id": 7284996046928,
+      "title": "Men's Cruiser Jersey - True Navy (Blizzard Sole)",
+      "url": "https://www.allbirds.com/products/mens-cruiser-jersey-true-navy-blizzard-sole"
+     }
+    ],
+    "details": null,
+    "summary": "11% of products checked (35 of 322): description is empty.",
+    "priority_rank": 5
+   },
+   {
+    "check_id": "desc.missing_facts",
+    "dimension": "descriptions",
+    "label": "Description doesn't cover material, fit/size, care or use",
+    "fix": "Make sure each description answers at least two of: what it's made of, size/fit/dimensions, how to care for it, and what it's for.",
+    "effort": 3,
+    "severity": "low",
+    "affected_count": 46,
+    "checked_count": 287,
+    "affected_share": 0.1603,
+    "points_available": 0.5,
+    "examples": [
+     {
+      "id": 4870549274704,
+      "title": "Men's Tree Runner - Navy Night (White Sole)",
+      "url": "https://www.allbirds.com/products/mens-tree-runners-navy-night"
+     },
+     {
+      "id": 7205161173072,
+      "title": "Women's Tree Breezer - Warm Camel (Dark Anthracite Sole)",
+      "url": "https://www.allbirds.com/products/womens-tree-breezer-warm-camel-dark"
+     },
+     {
+      "id": 7205190795344,
+      "title": "Women's Tree Glider - Warm White/Multi (Natural White Sole)",
+      "url": "https://www.allbirds.com/products/womens-tree-glider-warm-white-burnt-olive"
+     },
+     {
+      "id": 7205173493840,
+      "title": "Anytime Ankle Sock - Blizzard (Spice Sole)",
+      "url": "https://www.allbirds.com/products/anytime-ankle-sock-heathered-blizzard-spice"
+     },
+     {
+      "id": 7119956050000,
+      "title": "Digital Gift Card",
+      "url": "https://www.allbirds.com/products/digital-gift-cards"
+     }
+    ],
+    "details": null,
+    "summary": "16% of products checked (46 of 287): description doesn't cover material, fit/size, care or use.",
+    "priority_rank": 6
+   },
+   {
+    "check_id": "img.too_few",
+    "dimension": "images_variants",
+    "label": "Fewer than 2 images",
+    "fix": "Add at least 2 images (front plus a detail or in-use shot).",
+    "effort": 2,
+    "severity": "low",
+    "affected_count": 4,
+    "checked_count": 322,
+    "affected_share": 0.0124,
+    "points_available": 0.1,
+    "examples": [
+     {
+      "id": 6864321642576,
+      "title": "Women's Recycled Tee - Logo - Heathered Grey",
+      "url": "https://www.allbirds.com/products/womens-recycled-tee-logo"
+     },
+     {
+      "id": 6864244310096,
+      "title": "Women's Recycled Tee - Logo - Natural White",
+      "url": "https://www.allbirds.com/products/womens-recycled-tee-logo-natural-white"
+     },
+     {
+      "id": 7058241224784,
+      "title": "Anytime No Show Sock 3-Pack  - Natural Black",
+      "url": "https://www.allbirds.com/products/anytime-no-show-sock-3-pack-natural-black"
+     },
+     {
+      "id": 7369944137808,
+      "title": "Free Returns Coverage",
+      "url": "https://www.allbirds.com/products/free-returns-coverage"
+     }
+    ],
+    "details": null,
+    "summary": "1% of products checked (4 of 322): fewer than 2 images.",
+    "priority_rank": 7
+   },
+   {
+    "check_id": "var.bad_compare_at",
+    "dimension": "images_variants",
+    "label": "Compare-at price isn't higher than the price",
+    "fix": "Clear compare-at prices that are equal to or below the selling price. They make discounts look wrong.",
+    "effort": 1,
+    "severity": "low",
+    "affected_count": 1,
+    "checked_count": 158,
+    "affected_share": 0.0063,
+    "points_available": 0.0,
+    "examples": [
+     {
+      "id": 7369944137808,
+      "title": "Free Returns Coverage",
+      "url": "https://www.allbirds.com/products/free-returns-coverage"
+     }
+    ],
+    "details": null,
+    "summary": "<1% of products checked (1 of 158): compare-at price isn't higher than the price.",
+    "priority_rank": 8
+   }
+  ],
+  "top_fixes": [
+   "img.no_alt",
+   "title.no_type_word",
+   "desc.duplicated"
+  ],
+  "worst_products": [
+   {
+    "id": 7009828831312,
+    "title": "Men's Tree Topper - Hazy Indigo (Blizzard Sole)",
+    "url": "https://www.allbirds.com/products/mens-tree-toppers-hazy-indigo",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11173_24Q4_Tree-Topper-Hazy-Indigo-Blizzard_PDP_LEFT.png?v=1751324018",
+    "product_type": "Shoes",
+    "product_score": 73,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is under 200 characters",
+     "Description doesn't cover material, fit/size, care or use"
+    ]
+   },
+   {
+    "id": 6919093846096,
+    "title": "Women's Tree Breezer - Natural Black/Stormy Grey",
+    "url": "https://www.allbirds.com/products/womens-tree-breezers-natural-black-stormy-grey",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A10942_24Q3_Tree_Breezer_Natural_Black_Stormy_Grey_Natural_Black_PDP_LEFT-2000x2000.png?v=1750978205",
+    "product_type": "Shoes",
+    "product_score": 73,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is under 200 characters",
+     "Description doesn't cover material, fit/size, care or use"
+    ]
+   },
+   {
+    "id": 4373801730192,
+    "title": "Women's Tree Breezer - Navy Night (Dark Navy Sole)",
+    "url": "https://www.allbirds.com/products/womens-tree-breezers",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/TB1WNNT_SHOE_LEFT_GLOBAL_WOMENS_TREE_BREEZERS_NAVY_NIGHT_DARK_NAVY.png?v=1772737563",
+    "product_type": "Shoes",
+    "product_score": 73,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is under 200 characters",
+     "Description doesn't cover material, fit/size, care or use"
+    ]
+   },
+   {
+    "id": 7205188796496,
+    "title": "Women's Tree Breezer - Verdant Green (Verdant Green Sole)",
+    "url": "https://www.allbirds.com/products/womens-tree-breezer-verdant-green",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12330_26Q1_Tree-Breezer-Verdant-Green-Verdant-Green_PDP_LEFT.png?v=1765244166",
+    "product_type": "Shoes",
+    "product_score": 73,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is under 200 characters",
+     "Description doesn't cover material, fit/size, care or use"
+    ]
+   },
+   {
+    "id": 7235811475536,
+    "title": "Men's Cruiser Terry - Ochre (Warm White Sole)",
+    "url": "https://www.allbirds.com/products/mens-cruiser-terry-ochre",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12256_26Q1_Cruiser-Terry-Ochre-Warm-White_PDP_LEFT_85bcd793-cab0-43ff-a9ab-8730eb36ea3d.png?v=1774566147",
+    "product_type": "Shoes",
+    "product_score": 74,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is empty"
+    ]
+   },
+   {
+    "id": 7235869147216,
+    "title": "Men's Cruiser Terry - Warm White (Warm White Sole)",
+    "url": "https://www.allbirds.com/products/mens-cruiser-terry",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12370_26Q1_Cruiser-Terry-Warm-White-Warm-White_PDP_LEFT_f79ee143-f5b7-419a-8cfe-68557b63b868.png?v=1774566144",
+    "product_type": "Shoes",
+    "product_score": 74,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is empty"
+    ]
+   },
+   {
+    "id": 7235689971792,
+    "title": "Women's Breezer Terry - Anthracite/Mushroom (Anthracite Sole)",
+    "url": "https://www.allbirds.com/products/womens-breezer-terry",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12379_26Q1_Breezer-Terry-Anthracite-Mushroom-Anthracite_PDP_LEFT.png?v=1774476028",
+    "product_type": "Shoes",
+    "product_score": 74,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is empty"
+    ]
+   },
+   {
+    "id": 7235700392016,
+    "title": "Women's Breezer Terry - Mushroom/Warm White (Mushroom Sole)",
+    "url": "https://www.allbirds.com/products/womens-breezer-terry-mushroom-warm-white",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12624_26Q1_Breezer-Terry-Mushroom-Warm-White-Mushroom_PDP_LEFT.png?v=1774476028",
+    "product_type": "Shoes",
+    "product_score": 74,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is empty"
+    ]
+   },
+   {
+    "id": 7235846537296,
+    "title": "Women's Cruiser Terry - Ochre (Warm White Sole)",
+    "url": "https://www.allbirds.com/products/womens-cruiser-terry-ochre",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A12256_26Q1_Cruiser-Terry-Ochre-Warm-White_PDP_LEFT.png?v=1774566134",
+    "product_type": "Shoes",
+    "product_score": 74,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is empty"
+    ]
+   },
+   {
+    "id": 7009871495248,
+    "title": "Men's Tree Topper - Natural Black (Blizzard Sole)",
+    "url": "https://www.allbirds.com/products/mens-tree-toppers-natural-black-blizzard",
+    "image": "https://cdn.shopify.com/s/files/1/1104/4168/files/A11179_24Q4_Tree-Topper-Natural-Black-Blizzard_PDP_LEFT.png?v=1751340196",
+    "product_type": "Shoes",
+    "product_score": 75,
+    "missing": [
+     "Title doesn't say what the product is",
+     "Description is under 200 characters",
+     "Description doesn't cover material, fit/size, care or use"
+    ]
+   }
+  ],
+  "products_total": 322,
+  "products_checked": 322,
+  "pages_sampled": 10,
+  "catalog_source": "products_json",
+  "crawler": {
+   "blocked": [],
+   "training_blocked": [],
+   "robots_found": true,
+   "sitemap_ok": true
+  },
+  "percentile": {
+   "overall": 50,
+   "benchmark_size": 1
+  },
+  "verdict": "AI shopping agents can understand most of this catalog. Biggest gap: images have no alt text."
+ }
+}

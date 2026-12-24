@@ -1,0 +1,165 @@
+{
+ "generated_at": "2026-12-07",
+ "rules_version": "2026.12.1",
+ "headline": {
+  "stores": 1,
+  "median_score": 90,
+  "pct_blocking_ai": 0,
+  "pct_training_only_blocks": 0,
+  "pct_no_jsonld": 0,
+  "pct_titles_without_type": 35,
+  "pct_desc_short_or_empty": 29,
+  "pct_no_product_type": 0
+ },
+ "distribution": [
+  {
+   "from": 0,
+   "to": 9,
+   "count": 0
+  },
+  {
+   "from": 10,
+   "to": 19,
+   "count": 0
+  },
+  {
+   "from": 20,
+   "to": 29,
+   "count": 0
+  },
+  {
+   "from": 30,
+   "to": 39,
+   "count": 0
+  },
+  {
+   "from": 40,
+   "to": 49,
+   "count": 0
+  },
+  {
+   "from": 50,
+   "to": 59,
+   "count": 0
+  },
+  {
+   "from": 60,
+   "to": 69,
+   "count": 0
+  },
+  {
+   "from": 70,
+   "to": 79,
+   "count": 0
+  },
+  {
+   "from": 80,
+   "to": 89,
+   "count": 0
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "count": 1
+  }
+ ],
+ "scores": [
+  {
+   "score": 90,
+   "category": "Apparel & Footwear"
+  }
+ ],
+ "categories": [
+  {
+   "category": "Apparel & Footwear",
+   "n": 1,
+   "median": 90,
+   "dimensions": {
+    "crawler_access": 100,
+    "structured_data": 100,
+    "titles": 82,
+    "attributes": 100,
+    "descriptions": 71,
+    "images_variants": 80
+   }
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "crawler_access",
+   "label": "AI crawler access",
+   "median": 100
+  },
+  {
+   "id": "structured_data",
+   "label": "Structured data",
+   "median": 100
+  },
+  {
+   "id": "titles",
+   "label": "Titles",
+   "median": 82
+  },
+  {
+   "id": "attributes",
+   "label": "Attributes & options",
+   "median": 100
+  },
+  {
+   "id": "descriptions",
+   "label": "Descriptions",
+   "median": 71
+  },
+  {
+   "id": "images_variants",
+   "label": "Images & variant hygiene",
+   "median": 80
+  }
+ ],
+ "common_gaps": [
+  {
+   "check_id": "img.no_alt",
+   "label": "Images have no alt text of their own",
+   "stores_pct": 100
+  },
+  {
+   "check_id": "title.no_type_word",
+   "label": "Title doesn't say what the product is",
+   "stores_pct": 100
+  },
+  {
+   "check_id": "desc.duplicated",
+   "label": "Descriptions copy-pasted across products",
+   "stores_pct": 100
+  },
+  {
+   "check_id": "desc.short",
+   "label": "Description is under 200 characters",
+   "stores_pct": 100
+  }
+ ],
+ "leaders": [
+  {
+   "rank": 1,
+   "name": "Allbirds",
+   "domain": "allbirds.com",
+   "category": "Apparel & Footwear",
+   "score": 90
+  }
+ ],
+ "category_leaders": [
+  {
+   "category": "Apparel & Footwear",
+   "name": "Allbirds",
+   "domain": "allbirds.com",
+   "score": 90
+  }
+ ],
+ "agent": null,
+ "calibration": null,
+ "coverage": {
+  "attempted": 1,
+  "audited": 1,
+  "not_audited": {}
+ }
+}

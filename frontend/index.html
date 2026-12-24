@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-Ready Store: can AI shopping agents understand your Shopify store?</title>
+<meta name="description" content="Free check: paste a Shopify store URL and get a 0–100 score for how well AI shopping agents like ChatGPT, Gemini and Perplexity can understand, compare and recommend its products.">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6b5c'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true">A</span>Agent-Ready Store</a>
+    <nav aria-label="Main">
+      <a href="/findings.html">Findings</a>
+      <a href="/about.html">About</a>
+      <a href="https://github.com/" id="gh-link">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Free check for Shopify stores</p>
+    <h1>Can AI shopping agents understand your store?</h1>
+    <p class="lede">Shoppers now ask ChatGPT, Gemini and Perplexity what to buy. Paste your store URL to see how well those assistants can read, compare and recommend your products, and the few fixes that matter most.</p>
+    <form class="audit-form" id="audit-form" novalidate>
+      <label for="url" class="skip">Store URL</label>
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourstore.com" required aria-describedby="form-error">
+      <button class="btn" type="submit" id="go">Audit my store</button>
+    </form>
+    <p class="form-error" id="form-error" role="alert"></p>
+    <div class="progress" id="progress" hidden aria-live="polite">
+      <ol>
+        <li data-stage="checking_store">Checking the store</li>
+        <li data-stage="checking_crawlers">Checking AI crawler access</li>
+        <li data-stage="reading_catalog">Reading the catalog</li>
+        <li data-stage="sampling_pages">Sampling product pages</li>
+        <li data-stage="scoring">Scoring</li>
+      </ol>
+      <p class="wake" id="wake" hidden>Waking up the server. The first audit after a quiet spell takes about 30 seconds.</p>
+    </div>
+    <div class="hero-links">
+      <a href="/report.html?sample=1"><b>See a sample report →</b></a>
+      <a href="/findings.html">What we found across top Shopify stores →</a>
+    </div>
+    <div class="teaser" id="teaser" hidden></div>
+  </section>
+
+  <section>
+    <h2>What it checks</h2>
+    <div class="grid-3">
+      <div class="card"><h3>AI crawler access</h3><p class="muted small">Does robots.txt let ChatGPT, Perplexity, Gemini and Claude search bots read your pages? Is there a sitemap?</p></div>
+      <div class="card"><h3>Structured data</h3><p class="muted small">Machine-readable Product data on your pages: price, currency, stock, brand, SKU or barcode.</p></div>
+      <div class="card"><h3>Titles</h3><p class="muted small">Does each title say what the product actually is, at a sensible length?</p></div>
+      <div class="card"><h3>Attributes &amp; options</h3><p class="muted small">Product type, vendor, descriptive tags, and options named Size or Color rather than "Title".</p></div>
+      <div class="card"><h3>Descriptions</h3><p class="muted small">Real, unique descriptions that cover material, fit or size, care and use.</p></div>
+      <div class="card"><h3>Images &amp; variants</h3><p class="muted small">Enough images, alt text, SKUs on every variant, sane prices and compare-at prices.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Rule-based and reproducible: the same catalog always gets the same score. Public data only; nothing is changed on your store. <a href="/about.html#method">How scoring works</a></p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Agent-Ready Store · uses public store data only · not affiliated with Shopify, OpenAI, Google, Perplexity or Anthropic</span>
+    <span><a href="/about.html#method">Methodology</a> · <a href="https://github.com/" class="gh">GitHub</a></span>
+  </div>
+</footer>
+<script src="/js/common.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this project and methodology · Agent-Ready Store</title>
+<meta name="description" content="Why AI shopping agents struggle with many Shopify catalogs, what Agent-Ready Store checks, how the score is calibrated, and the trade-offs behind it.">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6b5c'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true">A</span>Agent-Ready Store</a>
+    <nav aria-label="Main">
+      <a href="/findings.html">Findings</a>
+      <a href="/about.html">About</a>
+      <a href="https://github.com/" id="gh-link">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap narrow prose">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">About this project</p>
+    <h1>Making catalogs legible to AI shopping agents</h1>
+    <p class="lede">A personal product project in GenAI commerce, taken from problem framing to a shipped, working tool.</p>
+  </section>
+
+  <h2>The problem</h2>
+  <p>Shoppers increasingly ask AI assistants what to buy instead of searching or browsing a marketplace. Those assistants rely on explicit, structured product data: what the item is, what it's made of, sizes, availability and price. Many Shopify catalogs are written for people who are already on the page, with stylised titles ("The Luna"), empty product types, variant options named "Title", thin or copy-pasted descriptions and no structured data. Some stores also block AI crawlers in robots.txt without realising it.</p>
+  <p>Merchants have no simple way to know whether agents can see them or what to fix first. Generic SEO audits use the wrong lens, asking ChatGPT about your own products is anecdotal, and agencies are expensive.</p>
+
+  <h2>Who it's for</h2>
+  <ul>
+    <li><b>DTC founders</b> with a few hundred products who want a yes/no answer and the three things to fix first.</li>
+    <li><b>Ecommerce managers</b> with thousands of SKUs who need an evidence-backed, prioritised fix list and a peer comparison to justify the work.</li>
+  </ul>
+
+  <h2 id="method">How the score works</h2>
+  <p>The store score is rule-based and deterministic: the same catalog always gets the same score, and it costs nothing to compute. It uses only public data: <code>robots.txt</code>, the sitemap, the public catalog feed (<code>/products.json</code>, up to 1,000 products) and about 10 sampled product pages.</p>
+  <table>
+    <thead><tr><th>Area</th><th>Weight</th><th>What's checked</th></tr></thead>
+    <tbody>
+      <tr><td>AI crawler access</td><td>15</td><td>robots.txt allows the AI <em>search and assistant</em> bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Google-Extended, Claude-SearchBot, Claude-User); a sitemap is reachable. Blocking training-only bots such as GPTBot is reported but not penalised: that's a legitimate choice.</td></tr>
+      <tr><td>Structured data</td><td>20</td><td>schema.org Product JSON-LD on product pages with price, currency, availability, brand, SKU or GTIN, and image.</td></tr>
+      <tr><td>Titles</td><td>15</td><td>The title names the product type; 20–150 characters; not ALL CAPS or keyword-stuffed.</td></tr>
+      <tr><td>Attributes &amp; options</td><td>20</td><td>Product type and vendor filled; descriptive (not internal-code) tags; options named Size/Color rather than "Title"/"Option1"; option values spelled consistently.</td></tr>
+      <tr><td>Descriptions</td><td>15</td><td>Not empty; at least 200 characters; covers at least two of material, fit/size, care and use; not copy-pasted across different products (colourway families may share copy).</td></tr>
+      <tr><td>Images &amp; variants</td><td>15</td><td>At least 2 images; real alt text; SKUs on every variant; no zero prices; compare-at prices above the selling price.</td></tr>
+    </tbody>
+  </table>
+  <p>Each area's score is the weighted pass rate of its checks across the products checked. Every failing check becomes an issue with real examples from the store and a plain-English fix. The fix list is ordered by <b>points you'd gain ÷ effort</b>, so quick settings changes come before rewriting 400 descriptions.</p>
+  <p>Score bands: 70–100 <b>Agent-ready</b>, 40–69 <b>Partly visible</b>, 0–39 <b>Mostly invisible</b>. Every report records a <code>rules_version</code>, and scores are only compared within a version.</p>
+
+  <h2>The agent read</h2>
+  <p>Rules can tell you a description is short, but not what an assistant actually understands. So the report can also hand a sample of products to an AI model with only what an agent gets (title, type, tags, options, description, alt text, structured data). For 8 shopper questions (what it is, who it's for, material, colour, sizing, fit, use, care) the model says whether the answer is stated, guessed, or missing. That gives a separate <b>comprehension score</b>.</p>
+  <p>It's deliberately kept <b>out of the main score</b>: LLM output varies slightly between runs, and the headline number should be reproducible.</p>
+
+  <h2>Calibration</h2>
+  <p>The weights are judgement calls, so they're checked against human judgement. A set of benchmark stores was rated 1–5 by hand <em>before</em> looking at their tool scores, and the rank correlation between the two is reported on the <a href="/findings.html">findings page</a> (target: 0.7 or higher).</p>
+
+  <h2>Trade-offs I made</h2>
+  <ul>
+    <li><b>Rules for the score, an LLM for the explanation.</b> Free, fast and reproducible where it matters; the LLM is used where it adds something rules can't.</li>
+    <li><b>Cost caps by design.</b> The benchmark agent reads ran once, offline, through the Message Batches API at half price. Live agent reads use a small model, are cached for 7 days per store, and have a hard daily and monthly cap. When the cap is hit, the rest of the report still works.</li>
+    <li><b>Name leaders only.</b> The benchmark names the top stores as positive examples and aggregates everyone else. Publicly ranking brands at the bottom wouldn't be fair or useful.</li>
+    <li><b>A polite crawler.</b> A tool about crawler etiquette should practise it: an identifiable user agent, robots.txt respected for our own requests, a fixed set of public paths, small concurrency, and backing off when a store rate-limits us rather than working around it.</li>
+    <li><b>Instant for first-time visitors.</b> The sample report and findings are static files, so they load instantly even when the free-tier backend is asleep.</li>
+  </ul>
+
+  <h2>What I'd build next</h2>
+  <ul>
+    <li>Suggested rewrites: generate a better title and description for the worst products, side by side with the original.</li>
+    <li>Checks for emerging agentic-commerce feeds and protocols as they stabilise (under a new <code>rules_version</code>).</li>
+    <li>Monitoring: re-audit weekly and show the trend.</li>
+    <li>Platforms beyond Shopify.</li>
+  </ul>
+
+  <h2>Data and privacy</h2>
+  <p>Only public store data is fetched and stored. Visitor IP addresses are kept only as salted hashes for rate limiting and expire within 24 hours. No accounts, no tracking cookies. This is an independent project, not affiliated with Shopify, OpenAI, Google, Perplexity or Anthropic.</p>
+  <p class="note">Built with FastAPI, Postgres and plain HTML/JS, with Claude used as the engineering partner and for the agent reads. Source on <a href="https://github.com/" class="gh">GitHub</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Agent-Ready Store · uses public store data only · not affiliated with Shopify, OpenAI, Google, Perplexity or Anthropic</span>
+    <span><a href="/about.html#method">Methodology</a> · <a href="https://github.com/" class="gh">GitHub</a></span>
+  </div>
+</footer>
+<script src="/js/common.js"></script>
+</body>
+</html>

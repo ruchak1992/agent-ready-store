@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+backend/local.db
+.env
+benchmark/raw/
+benchmark/pilot/
+benchmark/results.csv
+benchmark/run_rules.log
+.DS_Store
+*.rtf

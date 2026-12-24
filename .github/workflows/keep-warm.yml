@@ -1,0 +1,12 @@
+# Render's free tier sleeps after 15 idle minutes. Ping /health during the hours
+# recruiters are likely to click (roughly 06:00-22:00 US Eastern / Europe / India overlap).
+name: keep-warm
+on:
+  schedule:
+    - cron: "*/14 3-23 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 60 "${{ vars.API_URL }}/health" || true

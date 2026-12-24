@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: agent-ready-store-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DATABASE_URL        # Neon connection string (postgresql://...?sslmode=require)
+        sync: false
+      - key: ANTHROPIC_API_KEY   # dedicated key for this app, with a spend limit set in the Console
+        sync: false
+      - key: ALLOWED_ORIGINS     # your Netlify URL, e.g. https://agent-ready-store.netlify.app
+        sync: false
+      - key: IP_SALT
+        generateValue: true
+      - key: BENCHMARK_PATH
+        value: /opt/render/project/src/frontend/data/benchmark.json
+      - key: LLM_DAILY_CAP
+        value: "15"
+      - key: LLM_MONTHLY_USD
+        value: "5"
+      - key: AUDITS_PER_HOUR
+        value: "10"
