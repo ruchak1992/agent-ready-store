@@ -5,7 +5,7 @@
   const PROD_API = "https://agent-ready-store-api.onrender.com";
   window.ARS = window.ARS || {};
   ARS.API = isLocal ? "http://127.0.0.1:8765" : PROD_API;
-  ARS.GITHUB = "https://github.com/";
+  ARS.GITHUB = "https://github.com/ruchak1992/agent-ready-store";
 
   ARS.esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
